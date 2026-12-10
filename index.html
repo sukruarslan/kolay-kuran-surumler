@@ -223,6 +223,28 @@
     .badge { width: 78px; top: auto; bottom: 110px; right: 8px; }
     .gear.g1 { width: 44px; } .gear.g2 { top: 52px; left: 40px; width: 28px; }
   }
+  /* ---------- telefon ---------- */
+  @media (max-width: 640px) {
+    header { padding: 10px 12px 0; }
+    .brand { font-size: 1.35rem; }
+    h1 { font-size: clamp(1.45rem, 7.4vw, 2rem); margin-top: .15rem; }
+    .sub { font-size: .88rem; margin-top: .3rem; padding: 0 4px; }
+    .bar { margin-top: .5rem; padding: 8px 12px; border-radius: 14px; } .bar p { font-size: .85rem; } .track { height: 10px; margin-top: 5px; }
+    .gear.g2 { display: none; } .gear.g1 { width: 34px; top: 6px; left: 6px; }
+    .badge { width: 56px; top: 6px; right: 6px; bottom: auto; }
+    .tape { padding: 5px 0; } .tape div { font-size: .76rem; } .tape span { padding: 0 1.2rem; }
+    footer { font-size: .76rem; padding: 7px 10px 9px; }
+  }
+  @media (max-height: 520px) and (orientation: landscape) {
+    header { padding: 6px 70px 0; }
+    header .panel { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0 14px; }
+    .brand { font-size: 1.1rem; } h1 { font-size: 1.3rem; margin: 0; }
+    .sub { display: none; }
+    .bar { width: min(22rem, 100%); max-width: 22rem; margin: 4px auto 0; padding: 4px 10px; border-radius: 10px; flex-basis: 100%; } .bar p { font-size: .72rem; } .track { height: 7px; margin-top: 3px; }
+    .gear { display: none; } .badge { width: 50px; top: 6px; right: 8px; bottom: auto; }
+    .tape { padding: 3px 0; } .tape div { font-size: .68rem; } .tape2 { display: none; }
+    footer { font-size: .7rem; padding: 4px 10px 6px; }
+  }
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation: none !important; }
   }
@@ -254,6 +276,7 @@
 <main class="scene" aria-label="Anime işçilerin vinçle inşaat yaptığı hareketli sahne">
 <div class="stage">
 <svg id="sahne" viewBox="0 88 1672 853" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Vinç &lt;/&gt; bloğunu taşıyor, işçiler çalışıyor">
+<g id="kamera">
   <defs>
     <clipPath id="blok"><rect x="616" y="328" width="250" height="128" rx="10"/></clipPath>
     <linearGradient id="parilti" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".5"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
@@ -362,6 +385,7 @@
     <g transform="translate(560,700)"><text class="nota" font-size="34" fill="#16a085">♪</text></g>
     <g transform="translate(600,680)"><text class="nota n2" font-size="28" fill="#e84393">♫</text></g>
   </g></g>
+</g>
 </svg>
 </div>
 </main>
@@ -424,12 +448,18 @@ var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').
 })();
 </script>
 <script>
-/* Geniş ekranda sahnenin tamamı görünsün (biraz küçülür), dar ekranda ekranı doldursun */
-(function(){var s=document.getElementById('sahne');if(!s)return;var st=s.parentNode;
-function fit(){var r=st.clientWidth/Math.max(1,st.clientHeight);
-if(r>1672/853){s.setAttribute('viewBox','0 0 1672 941');s.setAttribute('preserveAspectRatio','xMidYMax meet');}
-else{s.setAttribute('viewBox','0 88 1672 853');s.setAttribute('preserveAspectRatio','xMidYMid slice');}}
-fit();addEventListener('resize',fit);})();
+/* Sahne her ekrana uyar: geniş ekranda tamamı görünür; dar ekranda (telefon) kamera sahnede yavaşça sağa sola gezer */
+(function(){var s=document.getElementById('sahne'),k=document.getElementById('kamera');if(!s||!k)return;var st=s.parentNode;
+var W=1672,H=853,pan=0,raf=0,t0=0;
+var hareketsiz=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+function kare(t){if(!t0)t0=t;var x=pan*(0.5-0.5*Math.cos((t-t0)/26000*2*Math.PI));k.setAttribute('transform','translate('+(-x).toFixed(1)+' 0)');raf=requestAnimationFrame(kare);}
+function fit(){var r=st.clientWidth/Math.max(1,st.clientHeight);cancelAnimationFrame(raf);k.removeAttribute('transform');
+if(r>W/H){s.setAttribute('viewBox','0 0 1672 941');s.setAttribute('preserveAspectRatio','xMidYMax meet');return;}
+var w=Math.max(H*r,950),hh=w/r,y=Math.min(88,941-hh);pan=W-w;s.setAttribute('preserveAspectRatio','xMidYMax slice');
+var vb=' '+y.toFixed(1)+' '+w.toFixed(1)+' '+hh.toFixed(1);
+if(hareketsiz||pan<20){s.setAttribute('viewBox',(pan/2).toFixed(1)+vb);return;}
+s.setAttribute('viewBox','0'+vb);t0=0;raf=requestAnimationFrame(kare);}
+fit();addEventListener('resize',fit);addEventListener('orientationchange',fit);})();
 </script>
 </body>
 </html>
