@@ -178,7 +178,7 @@
   header .bar p { font-size: .85rem; } header .track { height: 10px; margin-top: 4px; }
   .scene { position: relative; flex: 1; min-height: 0; padding: 0; z-index: 0; display: block; }
   .stage { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; border: 0; border-radius: 0; box-shadow: none; overflow: hidden; }
-  .stage svg { display: block; width: 100%; height: 100%; }
+  .stage svg { display: block; width: 100%; height: 100%; overflow: visible; }
   .floaters { z-index: 1; }
   footer { position: relative; z-index: 3; }
   .gear { display: none; }
@@ -253,18 +253,25 @@
 
 <main class="scene" aria-label="Anime işçilerin vinçle inşaat yaptığı hareketli sahne">
 <div class="stage">
-<svg viewBox="0 88 1672 853" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Vinç &lt;/&gt; bloğunu taşıyor, işçiler çalışıyor">
+<svg id="sahne" viewBox="0 88 1672 853" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Vinç &lt;/&gt; bloğunu taşıyor, işçiler çalışıyor">
   <defs>
     <clipPath id="blok"><rect x="616" y="328" width="250" height="128" rx="10"/></clipPath>
     <linearGradient id="parilti" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".5"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
     <radialGradient id="isik"><stop offset="0" stop-color="#7ef9ff" stop-opacity=".8"/><stop offset="1" stop-color="#7ef9ff" stop-opacity="0"/></radialGradient>
     <path id="yildiz" d="M0-10 2.5-2.5 10 0 2.5 2.5 0 10-2.5 2.5-10 0-2.5-2.5z"/>
+    <linearGradient id="gok" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="716"><stop offset="0" stop-color="#00c0fa"/><stop offset=".2" stop-color="#03cbfc"/><stop offset=".5" stop-color="#1ee1fd"/><stop offset="1" stop-color="#52ebfe"/></linearGradient>
+    <linearGradient id="kum" gradientUnits="userSpaceOnUse" x1="0" y1="716" x2="0" y2="941"><stop offset="0" stop-color="#fdd084"/><stop offset=".5" stop-color="#fdc678"/><stop offset="1" stop-color="#fbbb69"/></linearGradient>
+    <linearGradient id="kenarG" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1672" y2="0"><stop offset="0" stop-color="#000"/><stop offset=".025" stop-color="#fff"/><stop offset=".975" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient>
+    <mask id="kenar" maskUnits="userSpaceOnUse" x="0" y="0" width="1672" height="941"><rect width="1672" height="941" fill="url(#kenarG)"/></mask>
   </defs>
-  <image href="assets/sahne-v2.webp?v=3" x="0" y="0" width="1672" height="941"/>
+  <!-- geniş ekranda sahnenin iki yanını gökyüzü ve kumla uzatır -->
+  <rect x="-4000" y="-2000" width="9672" height="2716" fill="url(#gok)"/>
+  <rect x="-4000" y="716" width="9672" height="2000" fill="url(#kum)"/>
+  <image href="assets/sahne-v2.webp?v=3" x="0" y="0" width="1672" height="941" mask="url(#kenar)"/>
   <!-- bulutlar -->
-  <g class="bulut b1"><image href="assets/cloud1.webp?v=3" x="0" y="8" width="425" height="195"/></g>
-  <g class="bulut b2"><image href="assets/cloud2.webp?v=3" x="1425" y="176" width="247" height="166"/></g>
-  <g class="bulut b3"><image href="assets/cloud3.webp?v=3" x="10" y="252" width="156" height="66"/></g>
+  <g class="bulut b1"><image href="assets/cloud1.webp?v=4" x="0" y="8" width="425" height="195"/></g>
+  <g class="bulut b2"><image href="assets/cloud2.webp?v=4" x="1425" y="176" width="247" height="166"/></g>
+  <g class="bulut b3"><image href="assets/cloud3.webp?v=4" x="10" y="252" width="156" height="66"/></g>
   <!-- kuşlar -->
   <g class="kus"><g fill="none" stroke="#2a3a4c" stroke-width="4" stroke-linecap="round"><path class="kanat" d="M0 60q12-12 24 0"/><path class="kanat" d="M24 60q12-12 24 0"/></g></g>
   <g class="kus k2"><g fill="none" stroke="#2a3a4c" stroke-width="3" stroke-linecap="round"><path class="kanat" d="M0 200q9-9 18 0"/><path class="kanat" d="M18 200q9-9 18 0"/></g></g>
@@ -368,6 +375,14 @@ var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').
     box.appendChild(b);
   }
 })();
+</script>
+<script>
+/* Geniş ekranda sahnenin tamamı görünsün (biraz küçülür), dar ekranda ekranı doldursun */
+(function(){var s=document.getElementById('sahne');if(!s)return;var st=s.parentNode;
+function fit(){var r=st.clientWidth/Math.max(1,st.clientHeight);
+if(r>1672/853){s.setAttribute('viewBox','0 0 1672 941');s.setAttribute('preserveAspectRatio','xMidYMax meet');}
+else{s.setAttribute('viewBox','0 88 1672 853');s.setAttribute('preserveAspectRatio','xMidYMid slice');}}
+fit();addEventListener('resize',fit);})();
 </script>
 </body>
 </html>
