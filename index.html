@@ -187,6 +187,10 @@
   .suzul { animation: suzul 1.6s ease-in-out infinite; }
   @keyframes suzul { 0%, 100% { transform: translateY(0) rotate(-3deg); } 50% { transform: translateY(-10px) rotate(3deg); } }
   .kanat { transform-box: fill-box; transform-origin: center bottom; animation: flap .4s ease-in-out infinite alternate; }
+  .vinc { animation: vinc 20s ease-in-out infinite; }
+  @keyframes vinc { 0%, 22% { transform: translateX(0); } 45%, 65% { transform: translateX(300px); } 88%, 100% { transform: translateX(0); } }
+  .kaldir { animation: kaldir 20s ease-in-out infinite; }
+  @keyframes kaldir { 0%, 10% { transform: translateY(14px); } 20%, 47% { transform: translateY(-28px); } 55% { transform: translateY(34px); } 63%, 86% { transform: translateY(-28px); } 96%, 100% { transform: translateY(14px); } }
   .yuk { transform-origin: 743px 131px; animation: salla 3.6s ease-in-out infinite alternate; }
   @keyframes salla { from { transform: rotate(-2.6deg); } to { transform: rotate(2.6deg); } }
   .parlama { animation: parla 3.2s ease-in-out infinite; }
@@ -264,6 +268,7 @@
       <g fill="#fff"><circle cx="66" cy="70" r="42"/><circle cx="130" cy="44" r="57"/><circle cx="204" cy="55" r="47"/><circle cx="260" cy="82" r="31"/><rect x="34" y="70" width="256" height="46" rx="23"/></g>
       <ellipse cx="112" cy="26" rx="24" ry="11" fill="#fff" opacity=".9"/>
     </g>
+    <clipPath id="kanca"><rect x="-3000" y="133" width="8000" height="2000"/></clipPath>
   </defs>
   <!-- geniş ekranda sahnenin iki yanını gökyüzü ve kumla uzatır -->
   <rect x="-4000" y="-2000" width="9672" height="2716" fill="url(#gok)"/>
@@ -282,7 +287,7 @@
   <g class="ak" style="animation-duration:165s;animation-delay:-127.5s"><use href="#bulutS" opacity="1" transform="translate(-40,170) scale(1.15,1.15)"/></g>
   <g class="ak" style="animation-duration:88s;animation-delay:-75.2s"><use href="#bulutS" opacity="0.92" transform="translate(126,35) scale(-0.42,0.42)"/></g>
   <g class="ak" style="animation-duration:128s;animation-delay:-121.5s"><use href="#bulutS" opacity="1" transform="translate(-40,240) scale(0.72,0.72)"/></g>
-  <image href="assets/sahne-v3.webp?v=1" x="0" y="0" width="1672" height="941" mask="url(#kenar)"/>
+  <image href="assets/sahne-v4.webp?v=1" x="0" y="0" width="1672" height="941" mask="url(#kenar)"/>
   <!-- kuşlar -->
   <g class="kus"><g transform="translate(0,215) scale(1.5)"><g class="suzul" stroke="#2a2f38" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
       <path class="kanat2 alt" d="M-14 2q6 30 26 26q-12-6-14-28z" fill="#8f99a3"/>
@@ -314,10 +319,17 @@
   <circle class="ikaz" cx="1330" cy="10" r="9" fill="#ff3b30"/>
   <circle class="ikaz i2" cx="1628" cy="62" r="7" fill="#ff3b30"/>
   <!-- vinç yükü: sallanır, üstünden parıltı geçer -->
-  <g class="yuk">
+  <!-- vinç: araba kol üzerinde gider gelir, yükü kaldırıp indirir -->
+  <g class="vinc">
+    <g clip-path="url(#kanca)">
+    <g stroke="#3a3f47" stroke-width="3.5"><line x1="732.5" y1="132" x2="732.5" y2="185"/><line x1="753.5" y1="132" x2="753.5" y2="185"/></g>
+    <g class="kaldir"><g class="yuk">
     <image href="assets/loada.webp?v=3" x="611.9" y="131.0" width="258.6" height="330.3"/>
     <g clip-path="url(#blok)"><rect class="parlama" x="480" y="300" width="110" height="200" fill="url(#parilti)" transform="skewX(-20)"/></g>
     <g class="kod-isik"><text x="741" y="420" text-anchor="middle" font-size="84" font-weight="900" fill="#7ef9ff" opacity="0" font-family="monospace">&lt;/&gt;</text></g>
+    </g></g>
+    </g>
+    <image href="assets/araba.webp?v=1" x="696" y="102" width="95" height="39"/>
   </g>
   <!-- pembe saçlı kız: iskelede el sallar -->
   <g class="k-pink"><image class="pa" href="assets/pinka.webp?v=3" x="311.0" y="110.6" width="215.3" height="274.6"/><image class="pb" href="assets/pinkb.webp?v=3" x="311.0" y="110.6" width="215.3" height="274.6"/></g>
