@@ -185,6 +185,8 @@
   .badge { z-index: 4; top: auto; bottom: 120px; right: 12px; width: clamp(80px, 11vw, 130px); }
   @media (max-width: 640px) { header { padding-top: 0; } .badge { width: 78px; bottom: 110px; } }
   .stage * { transform-box: view-box; }
+  .ak { animation: ak 120s linear infinite; }
+  @keyframes ak { from { transform: translateX(-1500px); } to { transform: translateX(2300px); } }
   .bulut { animation: bulut 14s ease-in-out infinite alternate; }
   .bulut.b2 { animation-duration: 18s; animation-direction: alternate-reverse; } .bulut.b3 { animation-duration: 11s; }
   @keyframes bulut { from { transform: translateX(-40px); } to { transform: translateX(60px); } }
@@ -259,19 +261,34 @@
     <linearGradient id="parilti" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".5"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
     <radialGradient id="isik"><stop offset="0" stop-color="#7ef9ff" stop-opacity=".8"/><stop offset="1" stop-color="#7ef9ff" stop-opacity="0"/></radialGradient>
     <path id="yildiz" d="M0-10 2.5-2.5 10 0 2.5 2.5 0 10-2.5 2.5-10 0-2.5-2.5z"/>
-    <linearGradient id="gok" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="716"><stop offset="0" stop-color="#00c0fa"/><stop offset=".2" stop-color="#03cbfc"/><stop offset=".5" stop-color="#1ee1fd"/><stop offset="1" stop-color="#52ebfe"/></linearGradient>
+    <linearGradient id="gok" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="716"><stop offset="0.0" stop-color="#00c3fb"/><stop offset="0.084" stop-color="#02c0fa"/><stop offset="0.168" stop-color="#03c7fc"/><stop offset="0.251" stop-color="#02cbfb"/><stop offset="0.335" stop-color="#08d1fa"/><stop offset="0.419" stop-color="#12d9fc"/><stop offset="0.503" stop-color="#19defb"/><stop offset="0.587" stop-color="#20e3fc"/><stop offset="0.67" stop-color="#29e4fc"/><stop offset="0.754" stop-color="#31e7fc"/><stop offset="0.838" stop-color="#3ce5fb"/><stop offset="0.922" stop-color="#48e9fc"/><stop offset="1" stop-color="#52ebfd"/></linearGradient>
     <linearGradient id="kum" gradientUnits="userSpaceOnUse" x1="0" y1="716" x2="0" y2="941"><stop offset="0" stop-color="#fdd084"/><stop offset=".5" stop-color="#fdc678"/><stop offset="1" stop-color="#fbbb69"/></linearGradient>
     <linearGradient id="kenarG" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1672" y2="0"><stop offset="0" stop-color="#000"/><stop offset=".025" stop-color="#fff"/><stop offset=".975" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient>
     <mask id="kenar" maskUnits="userSpaceOnUse" x="0" y="0" width="1672" height="941"><rect width="1672" height="941" fill="url(#kenarG)"/></mask>
+    <g id="bulutS">
+      <g fill="#cfeaf8"><circle cx="70" cy="78" r="46"/><circle cx="135" cy="52" r="62"/><circle cx="210" cy="62" r="52"/><circle cx="268" cy="88" r="36"/><rect x="34" y="78" width="268" height="52" rx="26"/></g>
+      <g fill="#fff"><circle cx="66" cy="70" r="42"/><circle cx="130" cy="44" r="57"/><circle cx="204" cy="55" r="47"/><circle cx="260" cy="82" r="31"/><rect x="34" y="70" width="256" height="46" rx="23"/></g>
+      <ellipse cx="112" cy="26" rx="24" ry="11" fill="#fff" opacity=".9"/>
+    </g>
   </defs>
   <!-- geniş ekranda sahnenin iki yanını gökyüzü ve kumla uzatır -->
   <rect x="-4000" y="-2000" width="9672" height="2716" fill="url(#gok)"/>
   <rect x="-4000" y="716" width="9672" height="2000" fill="url(#kum)"/>
-  <image href="assets/sahne-v2.webp?v=3" x="0" y="0" width="1672" height="941" mask="url(#kenar)"/>
-  <!-- bulutlar -->
-  <g class="bulut b1"><image href="assets/cloud1.webp?v=4" x="0" y="8" width="425" height="195"/></g>
-  <g class="bulut b2"><image href="assets/cloud2.webp?v=4" x="1425" y="176" width="247" height="166"/></g>
-  <g class="bulut b3"><image href="assets/cloud3.webp?v=4" x="10" y="252" width="156" height="66"/></g>
+  <!-- bulutlar: vincin ve duvarın arkasından süzülür -->
+  <g class="ak" style="animation-duration:140s;animation-delay:-2.6s"><use href="#bulutS" opacity="1" transform="translate(-40,30) scale(1.05,1.05)"/></g>
+  <g class="ak" style="animation-duration:105s;animation-delay:-9.3s"><use href="#bulutS" opacity="1" transform="translate(180,190) scale(-0.6,0.6)"/></g>
+  <g class="ak" style="animation-duration:90s;animation-delay:-19.1s"><use href="#bulutS" opacity="0.92" transform="translate(-40,260) scale(0.45,0.45)"/></g>
+  <g class="ak" style="animation-duration:125s;animation-delay:-29.4s"><use href="#bulutS" opacity="1" transform="translate(240,100) scale(-0.8,0.8)"/></g>
+  <g class="ak" style="animation-duration:80s;animation-delay:-28.9s"><use href="#bulutS" opacity="0.92" transform="translate(-40,320) scale(0.38,0.38)"/></g>
+  <g class="ak" style="animation-duration:135s;animation-delay:-54.8s"><use href="#bulutS" opacity="1" transform="translate(195,10) scale(-0.65,0.65)"/></g>
+  <g class="ak" style="animation-duration:150s;animation-delay:-69.7s"><use href="#bulutS" opacity="1" transform="translate(-40,220) scale(0.9,0.9)"/></g>
+  <g class="ak" style="animation-duration:100s;animation-delay:-57.9s"><use href="#bulutS" opacity="1" transform="translate(150,140) scale(-0.5,0.5)"/></g>
+  <g class="ak" style="animation-duration:118s;animation-delay:-72.9s"><use href="#bulutS" opacity="1" transform="translate(-40,60) scale(0.7,0.7)"/></g>
+  <g class="ak" style="animation-duration:96s;animation-delay:-69.9s"><use href="#bulutS" opacity="1" transform="translate(165,290) scale(-0.55,0.55)"/></g>
+  <g class="ak" style="animation-duration:165s;animation-delay:-127.5s"><use href="#bulutS" opacity="1" transform="translate(-40,170) scale(1.15,1.15)"/></g>
+  <g class="ak" style="animation-duration:88s;animation-delay:-75.2s"><use href="#bulutS" opacity="0.92" transform="translate(126,35) scale(-0.42,0.42)"/></g>
+  <g class="ak" style="animation-duration:128s;animation-delay:-121.5s"><use href="#bulutS" opacity="1" transform="translate(-40,240) scale(0.72,0.72)"/></g>
+  <image href="assets/sahne-v3.webp?v=1" x="0" y="0" width="1672" height="941" mask="url(#kenar)"/>
   <!-- kuşlar -->
   <g class="kus"><g fill="none" stroke="#2a3a4c" stroke-width="4" stroke-linecap="round"><path class="kanat" d="M0 60q12-12 24 0"/><path class="kanat" d="M24 60q12-12 24 0"/></g></g>
   <g class="kus k2"><g fill="none" stroke="#2a3a4c" stroke-width="3" stroke-linecap="round"><path class="kanat" d="M0 200q9-9 18 0"/><path class="kanat" d="M18 200q9-9 18 0"/></g></g>
