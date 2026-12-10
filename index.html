@@ -142,9 +142,39 @@
 
 
   /* ---------- resimli hareketli sahne ---------- */
-  .scene { padding: 0 12px 1rem; align-items: flex-start; }
-  .stage { width: min(1200px, 100%); margin: 1rem auto 0; border-radius: 22px; overflow: hidden; box-shadow: 0 18px 40px rgba(16,38,63,.25); border: 4px solid #fff; position: relative; z-index: 2; }
-  .stage svg { display: block; width: 100%; height: auto; }
+
+  /* karakter hareketleri */
+  .kr-teal { animation: nefes 2.2s ease-in-out infinite; }
+  .kr-laptop { animation: nefes 3s ease-in-out infinite; animation-delay: -1s; }
+  @keyframes nefes { 0%, 100% { transform: scale(1, 1); } 50% { transform: scale(.992, 1.022); } }
+  .kr-pink { animation: zipla 1.3s cubic-bezier(.3,0,.4,1) infinite; }
+  @keyframes zipla { 0%, 100% { transform: translateY(0) scale(1.01, .985); } 15% { transform: translateY(0) scale(1, 1); } 45% { transform: translateY(-12px) scale(.995, 1.015); } 75% { transform: translateY(0) scale(1, 1); } }
+  .kr-hammer { animation: vur .6s ease-in-out infinite alternate; }
+  @keyframes vur { from { transform: rotate(-1.8deg); } to { transform: rotate(1.6deg) translateY(2px); } }
+  .kr-point { animation: sallan 2.4s ease-in-out infinite; }
+  @keyframes sallan { 0%, 100% { transform: rotate(-1.6deg); } 50% { transform: rotate(1.8deg) scale(1, 1.012); } }
+  .kr-shovel { animation: kaz 1.3s ease-in-out infinite; }
+  @keyframes kaz { 0%, 100% { transform: rotate(1.5deg); } 40% { transform: rotate(-3deg) translateY(3px) scale(1, .985); } 60% { transform: rotate(-2deg); } }
+
+  /* tam ekran sahne: çerçevesiz; yazılar üstte ince şeritte */
+  body { background: #9be6f7; height: 100vh; height: 100dvh; min-height: 0; overflow: hidden; }
+  header { position: relative; z-index: 3; padding: 0; }
+  header .panel { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: .3rem 1.2rem; width: 100%;
+    padding: .55rem 16px .6rem; background: rgba(255,255,255,.78); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); box-shadow: 0 6px 18px rgba(16,38,63,.15); }
+  header .brand { font-size: clamp(1.2rem, 2.6vw, 1.7rem); }
+  header h1 { font-size: clamp(1.3rem, 3.4vw, 2.3rem); margin: 0; }
+  header .sub { margin: 0; font-size: clamp(.9rem, 1.8vw, 1.05rem); flex-basis: 100%; }
+  header .sub br { display: none; }
+  header .bar { width: min(26rem, 100%); margin: 0; padding: 6px 12px; box-shadow: none; background: rgba(255,255,255,.9); animation: none; }
+  header .bar p { font-size: .85rem; } header .track { height: 10px; margin-top: 4px; }
+  .scene { position: relative; flex: 1; min-height: 0; padding: 0; z-index: 0; display: block; }
+  .stage { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; border: 0; border-radius: 0; box-shadow: none; overflow: hidden; }
+  .stage svg { display: block; width: 100%; height: 100%; }
+  .floaters { z-index: 1; }
+  footer { position: relative; z-index: 3; }
+  .gear { display: none; }
+  .badge { z-index: 4; top: auto; bottom: 120px; right: 12px; width: clamp(80px, 11vw, 130px); }
+  @media (max-width: 640px) { header { padding-top: 0; } .badge { width: 78px; bottom: 110px; } }
   .stage * { transform-box: view-box; }
   .bulut { animation: bulut 14s ease-in-out infinite alternate; }
   .bulut.b2 { animation-duration: 18s; animation-direction: alternate-reverse; } .bulut.b3 { animation-duration: 11s; }
@@ -184,8 +214,8 @@
   @keyframes nota { 0% { opacity: 0; transform: translate(0,0) rotate(0); } 25% { opacity: 1; } 100% { opacity: 0; transform: translate(30px,-60px) rotate(15deg); } }
 
   @media (max-width: 640px) {
-    header { padding-top: 96px; }
-    .badge { width: 84px; top: 8px; right: 8px; }
+    header { padding-top: 0; }
+    .badge { width: 78px; top: auto; bottom: 110px; right: 8px; }
     .gear.g1 { width: 44px; } .gear.g2 { top: 52px; left: 40px; width: 28px; }
   }
   @media (prefers-reduced-motion: reduce) {
@@ -203,7 +233,7 @@
   <g class="ring"><text font-size="19" font-weight="800" fill="#ffc23d" letter-spacing="2.5" font-family="system-ui, sans-serif"><textPath href="#circ">ÇOK YAKINDA • AYMIRENSOFT • YAPIM AŞAMASINDA •</textPath></text></g>
   <g class="core"><circle cx="100" cy="100" r="40" fill="#ffc23d"/><text x="100" y="112" text-anchor="middle" font-size="34" font-weight="900" fill="#1e3a5f" font-family="monospace">&lt;/&gt;</text></g>
 </svg>
-<header>
+<header><div class="panel">
   <div class="brand" aria-label="AymirenSoft">
     <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#1e3a5f"/><path d="M14 46 32 14l18 32H40l-8-15-8 15z" fill="#ffc23d"/></svg>
     <span><b>Aymiren</b><span>Soft</span></span>
@@ -214,11 +244,11 @@
     <p><span>🚧 İnşaat sürüyor</span><span id="pct">%0</span></p>
     <div class="track"><div class="fill"></div></div>
   </div>
-</header>
+</div></header>
 
 <main class="scene" aria-label="Anime işçilerin vinçle inşaat yaptığı hareketli sahne">
 <div class="stage">
-<svg viewBox="0 0 1672 941" role="img" aria-label="Vinç &lt;/&gt; bloğunu taşıyor, işçiler çalışıyor">
+<svg viewBox="0 0 1672 941" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Vinç &lt;/&gt; bloğunu taşıyor, işçiler çalışıyor">
   <defs>
     <clipPath id="blok"><rect x="766" y="322" width="318" height="152" rx="10"/></clipPath>
     <linearGradient id="parilti" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
@@ -233,6 +263,13 @@
   <!-- kuşlar -->
   <g class="kus"><g fill="none" stroke="#2a3a4c" stroke-width="4" stroke-linecap="round"><path class="kanat" d="M0 60q12-12 24 0"/><path class="kanat" d="M24 60q12-12 24 0"/></g></g>
   <g class="kus k2"><g fill="none" stroke="#2a3a4c" stroke-width="3" stroke-linecap="round"><path class="kanat" d="M0 120q9-9 18 0"/><path class="kanat" d="M18 120q9-9 18 0"/></g></g>
+  <!-- karakterler: resimden yumuşak kenarlı parçalar, ayakları üzerinde hareket eder -->
+  <g class="kr kr-teal" style="transform-origin:180px 900px"><image href="assets/teal.webp" x="0" y="455" width="360" height="460"/></g>
+  <g class="kr kr-pink" style="transform-origin:495px 428px"><image href="assets/pink.webp" x="340" y="120" width="310" height="315"/></g>
+  <g class="kr kr-hammer" style="transform-origin:455px 785px"><image href="assets/hammer.webp" x="330" y="555" width="250" height="235"/></g>
+  <g class="kr kr-point" style="transform-origin:715px 892px"><image href="assets/point.webp" x="590" y="470" width="250" height="430"/></g>
+  <g class="kr kr-shovel" style="transform-origin:1057px 882px"><image href="assets/shovel.webp" x="955" y="530" width="205" height="360"/></g>
+  <g class="kr kr-laptop" style="transform-origin:1547px 902px"><image href="assets/laptop.webp" x="1430" y="500" width="235" height="405"/></g>
   <!-- vinç yükü: sallanır, üstünden parıltı geçer -->
   <g class="yuk">
     <image href="assets/load.webp" x="760" y="104" width="328" height="370"/>
@@ -279,7 +316,7 @@
 </div>
 </main>
 
-<div class="tape" aria-hidden="true"><div>
+<div class="tape tape1" aria-hidden="true"><div>
   <span>DİKKAT · YAPIM ALANI</span><span>AYMIRENSOFT · ÇOK YAKINDA</span><span>KOD KOD İNŞA EDİYORUZ</span><span>DİKKAT · YAPIM ALANI</span><span>AYMIRENSOFT · ÇOK YAKINDA</span><span>KOD KOD İNŞA EDİYORUZ</span>
   <span>DİKKAT · YAPIM ALANI</span><span>AYMIRENSOFT · ÇOK YAKINDA</span><span>KOD KOD İNŞA EDİYORUZ</span><span>DİKKAT · YAPIM ALANI</span><span>AYMIRENSOFT · ÇOK YAKINDA</span><span>KOD KOD İNŞA EDİYORUZ</span>
 </div></div>
