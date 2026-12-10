@@ -1,0 +1,9 @@
+Kolay Rika (kolay-rika-400.woff2, kolay-rika-700.woff2)
+
+Aref Ruqaa (Copyright Abdullah Aref, Khaled Hosny; SIL Open Font License 1.1, arefruqaa-OFL.txt) temel alınarak
+üretilmiş türev yazı tipidir. Kur'an metninde geçen ve Aref Ruqaa'da bulunmayan vakf ve tecvid işaretlerinin
+çizimleri Amiri Quran'dan (Copyright Khaled Hosny; SIL Open Font License 1.1, amiriquran-OFL.txt) alınmış,
+ölçeklenmiş ve OpenType yerleştirmesi eklenmiştir.
+
+OFL'nin ayrılmış ad kuralı gereği farklı adla ("Kolay Rika") dağıtılır ve aynı SIL Open Font License 1.1
+koşullarıyla lisanslanır. Üretim betiği: scripts/fonts/build-kolay-rika.py
