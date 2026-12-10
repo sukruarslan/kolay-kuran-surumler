@@ -1,5 +1,8 @@
 # Hostinger (LiteSpeed/Apache): Vercel'deki vercel.json başlıklarının karşılığı
 Options -Indexes
+
+# Sunucudaki Git klasörü dışarıya kapalı
+RedirectMatch 404 /\.git
 DirectoryIndex index.html
 
 # HTTPS'e yönlendir
